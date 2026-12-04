@@ -1,0 +1,41 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 10_000
+bytecode_hash = "none"
+gas_limit = "18446744073709551615"
+# The LP simulation takes about a minute; run it with FOUNDRY_PROFILE=sim.
+no_match_path = "test/simulation/*"
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "v4-core/=lib/v4-periphery/lib/v4-core/",
+    "solmate/=lib/v4-periphery/lib/v4-core/lib/solmate/",
+    "@openzeppelin/contracts/=lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/contracts/",
+]
+
+[profile.default.fuzz]
+runs = 1_000
+
+[profile.default.invariant]
+runs = 256
+depth = 64
+fail_on_revert = false
+
+[profile.sim]
+match_path = "test/simulation/*"
+no_match_path = "test/fork/*"
+
+[rpc_endpoints]
+mainnet = "${ETH_RPC_URL}"
+
+[lint]
+# Tests are compiled without via-IR, where `block.number` after `vm.roll` is always fresh.
+exclude_lints = ["environment-read-across-mutation"]
+
+[fmt]
+line_length = 110
+sort_imports = true

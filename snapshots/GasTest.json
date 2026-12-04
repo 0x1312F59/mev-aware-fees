@@ -1,0 +1,6 @@
+{
+  "swap, hook, first in block (observation), no tax": "138626",
+  "swap, hook, first in block (observation), with tax": "172466",
+  "swap, hook, later in block, no tax": "132977",
+  "swap, static pool without hook": "120618"
+}
